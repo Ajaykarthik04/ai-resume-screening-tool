@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TalentIQ — Candidate</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<div class="shell"><aside class="sidebar"><div class="brand"><div class="brand-mark">T</div><div><b>TalentIQ</b><span>Recruiter Intelligence</span></div></div><nav><a class="active">⌂ <span>Screening</span></a><a>◫ <span>Candidate Pool</span></a><a>◎ <span>Analytics</span></a><a>⚙ <span>Settings</span></a></nav><div class="side-note"><b>Explainable AI</b><p>Inspect the evidence contributing to this candidate's score.</p></div></aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">CANDIDATE DETAIL</div><h1>{{ r.name }}</h1></div><a class="ghost" href="{{ url_for('main.index') }}">← New screening</a></header>
+<div class="profile card"><div class="avatar big-avatar">{{ r.name[:1]|upper }}</div><div><h2>{{ r.name }}</h2><p>{{ r.email or "Email not detected" }} · {{ r.filename }}</p><div class="badge {{ 'good' if r.status=='Shortlisted' else 'review' }}">{{ r.status }}</div></div><div class="profile-score"><strong>{{ r.final_score }}%</strong><span>match score</span></div></div>
+<section class="score-grid">
+<div class="card score-card"><span>Skill alignment</span><strong>{{ r.skill_score }}%</strong><div class="progress"><i style="width:{{ r.skill_score }}%"></i></div><small>Weight: 70%</small></div>
+<div class="card score-card"><span>Experience</span><strong>{{ r.experience_score }}%</strong><div class="progress"><i style="width:{{ r.experience_score }}%"></i></div><small>{{ r.experience_years }} years detected · Weight: 20%</small></div>
+<div class="card score-card"><span>Education</span><strong>{{ r.education_score }}%</strong><div class="progress"><i style="width:{{ r.education_score }}%"></i></div><small>Weight: 10%</small></div>
+<div class="card score-card"><span>Semantic signal</span><strong>{{ r.semantic_score }}%</strong><div class="progress"><i style="width:{{ r.semantic_score }}%"></i></div><small>Additional contextual signal</small></div>
+</section>
+<div class="detail-grid">
+<section class="card"><div class="section-head"><div><h3>Skills evidence</h3><p>Skills detected from the resume and compared with role requirements.</p></div></div><h4>Matched</h4><div class="chips">{% for s in r.matched_skills %}<span class="chip match">✓ {{ s }}</span>{% else %}<span class="muted">No matched skills detected.</span>{% endfor %}</div><h4>Missing / not detected</h4><div class="chips">{% for s in r.missing_skills %}<span class="chip missing">+ {{ s }}</span>{% else %}<span class="muted">No gaps detected.</span>{% endfor %}</div></section>
+<section class="card"><h3>Education & profile</h3><div class="info"><span>Experience</span><b>{{ r.experience_years }} years</b></div><div class="info"><span>Education</span><b>{{ r.education|join(', ') if r.education else 'Not detected' }}</b></div><div class="info"><span>Role</span><b>{{ r.role }}</b></div><div class="info"><span>File</span><b>{{ r.filename }}</b></div>
+{% if r.email %}<form method="post" action="{{ url_for('main.email_candidate') }}"><input type="hidden" name="email" value="{{ r.email }}"><input type="hidden" name="name" value="{{ r.name }}"><input type="hidden" name="score" value="{{ r.final_score }}"><input type="hidden" name="status" value="{{ r.status }}"><input type="hidden" name="rank" value="{{ r.rank }}"><button class="primary" type="submit">Send candidate update →</button></form>{% endif %}
+</section></div>
+<footer>Human review recommended before any employment decision.</footer>
+</main></div></body></html>

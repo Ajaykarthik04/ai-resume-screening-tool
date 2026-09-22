@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TalentIQ — AI Resume Screening</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><b>TalentIQ</b><span>Recruiter Intelligence</span></div></div>
+    <nav>
+      <a class="active">⌂ <span>Screening</span></a>
+      <a>◫ <span>Candidate Pool</span></a>
+      <a>◎ <span>Analytics</span></a>
+      <a>⚙ <span>Settings</span></a>
+    </nav>
+    <div class="side-note"><b>AI screening assistant</b><p>Rank candidates using transparent, configurable signals — then keep a human reviewer in the loop.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">RECRUITER WORKSPACE</div><h1>Resume Screening</h1></div>
+      <div class="status-dot"><i></i> AI engine ready</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="pill">BERT + spaCy + Scoring Engine</div>
+        <h2>Turn a resume batch into an explainable shortlist.</h2>
+        <p>Upload candidate CVs, define the role, and get a ranked review queue with matched skills, gaps, experience and education signals.</p>
+      </div>
+      <div class="hero-graphic"><div class="orb">AI</div><div class="line l1"></div><div class="line l2"></div><div class="node n1">CV</div><div class="node n2">NLP</div><div class="node n3">SCORE</div></div>
+    </section>
+
+    <form method="post" enctype="multipart/form-data">
+      <section class="card">
+        <div class="section-head"><div><span class="step">01</span><div><h3>Define the position</h3><p>Tell the screening engine what matters for this role.</p></div></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Job role</label>
+            <select name="job_role">
+            {% for r in ["Machine Learning Engineer","Data Scientist","AI Engineer","Backend Developer","Frontend Developer","Full Stack Developer","Software Engineer","Data Analyst","NLP Engineer","DevOps Engineer"] %}
+              <option>{{ r }}</option>
+            {% endfor %}
+            </select>
+          </div>
+          <div class="field"><label>Minimum experience <span>optional</span></label><input type="number" step="0.5" min="0" name="required_experience" value="1"><small>Years of experience expected</small></div>
+        </div>
+        <div class="field"><label>Job description <span>recommended</span></label><textarea name="job_description" rows="7" placeholder="Example: We are looking for a Machine Learning Engineer with Python, SQL, scikit-learn, PyTorch, NLP and strong problem-solving skills..."></textarea></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><div><span class="step">02</span><div><h3>Screen candidates</h3><p>Upload PDF resumes. Multiple files are supported.</p></div></div><div class="threshold">Shortlist threshold <b>70%</b></div></div>
+        <input id="threshold" type="hidden" name="threshold" value="70">
+        <label class="dropzone" id="dropzone">
+          <input id="resumes" type="file" name="resumes" accept=".pdf" multiple required>
+          <div class="upload-icon">↑</div><h3>Drop resumes here</h3><p>or <u>browse files</u></p><small>PDF only · Multiple candidates supported</small>
+          <div id="filelist" class="filelist"></div>
+        </label>
+      </section>
+
+      <section class="method-card">
+        <div><b>Transparent scoring model</b><span>Every score can be explained to the recruiter.</span></div>
+        <div class="weights"><span><b>70%</b> Skills</span><span><b>20%</b> Experience</span><span><b>10%</b> Education</span></div>
+      </section>
+
+      <button class="primary big" type="submit"><span>Analyze & rank candidates</span><b>→</b></button>
+    </form>
+
+    <footer>TalentIQ prototype · Human review remains essential for employment decisions.</footer>
+  </main>
+</div>
+<script>
+const input=document.getElementById('resumes'), list=document.getElementById('filelist'), dz=document.getElementById('dropzone');
+input.addEventListener('change',()=>{ list.innerHTML=''; [...input.files].forEach(f=>{const d=document.createElement('div');d.className='file';d.textContent='✓ '+f.name;list.appendChild(d)})});
+['dragenter','dragover'].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.remove('drag')}));
+dz.addEventListener('drop',e=>{input.files=e.dataTransfer.files;input.dispatchEvent(new Event('change'))});
+</script>
+</body>
+</html>

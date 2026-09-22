@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TalentIQ — Screening Results</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">T</div><div><b>TalentIQ</b><span>Recruiter Intelligence</span></div></div>
+  <nav><a class="active">⌂ <span>Screening</span></a><a>◫ <span>Candidate Pool</span></a><a>◎ <span>Analytics</span></a><a>⚙ <span>Settings</span></a></nav>
+  <div class="side-note"><b>Screening complete</b><p>Your batch has been scored. Review the evidence behind each result before making a hiring decision.</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">SCREENING RESULTS</div><h1>{{ role }}</h1></div><div class="actions"><a class="ghost" href="{{ url_for('main.index') }}">+ New screening</a><a class="primary small" href="{{ url_for('main.export_csv') }}">Export CSV ↓</a></div></header>
+
+<section class="stats">
+  <div class="stat"><span>Candidates</span><strong>{{ results|length }}</strong><small>PDFs processed</small></div>
+  <div class="stat"><span>Shortlisted</span><strong>{{ results|selectattr('status','equalto','Shortlisted')|list|length }}</strong><small>≥ {{ threshold }}% threshold</small></div>
+  <div class="stat"><span>Review queue</span><strong>{{ results|selectattr('status','equalto','Review')|list|length }}</strong><small>Human review needed</small></div>
+  <div class="stat"><span>Avg. score</span><strong>{{ (results|sum(attribute='final_score') / (results|length if results|length else 1))|round(1) }}%</strong><small>Across this batch</small></div>
+</section>
+
+<div class="results-layout">
+<section class="card candidates">
+  <div class="section-head"><div><h3>Candidate ranking</h3><p>Sorted by the documented weighted score.</p></div><div class="legend"><span class="dot green"></span>Shortlisted <span class="dot amber"></span>Review</div></div>
+  {% for r in results %}
+  <a class="candidate-row" href="{{ url_for('main.candidate', rank=r.rank) }}">
+    <div class="rank">#{{ r.rank }}</div><div class="avatar">{{ r.name[:1]|upper }}</div>
+    <div class="candidate-main"><b>{{ r.name }}</b><span>{{ r.email or r.filename }}</span></div>
+    <div class="score-mini"><div class="mini-bar"><i style="width:{{ r.final_score }}%"></i></div><b>{{ r.final_score }}%</b></div>
+    <div class="badge {{ 'good' if r.status=='Shortlisted' else 'review' }}">{{ r.status }}</div><div class="arrow">›</div>
+  </a>
+  {% endfor %}
+</section>
+
+<aside class="card methodology">
+<h3>How the score works</h3>
+<div class="donut"><span>{{ threshold }}%</span><small>threshold</small></div>
+<div class="weight-row"><span>Skill alignment</span><b>70%</b></div><div class="weight-row"><span>Experience</span><b>20%</b></div><div class="weight-row"><span>Education</span><b>10%</b></div>
+<hr><p>Semantic similarity is displayed as an additional signal. The documented final score remains the weighted formula above.</p>
+</aside>
+</div>
+<footer>TalentIQ prototype · Results are decision-support signals, not an automated hiring decision.</footer>
+</main></div>
+</body></html>

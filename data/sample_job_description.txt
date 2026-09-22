@@ -1,0 +1,3 @@
+Machine Learning Engineer
+Requirements: Python, machine learning, deep learning, pandas, numpy, scikit-learn, SQL, PyTorch/TensorFlow, NLP. 
+Bachelor's degree in Computer Science, AI, Data Science or related field. 1+ years experience preferred.
