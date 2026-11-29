@@ -11,7 +11,7 @@
 
 ---
 
-## 📌 Overview
+##  Overview
 
 TalentIQ is an AI-assisted resume screening and candidate shortlisting platform designed to reduce the time required for initial resume evaluation.
 
@@ -36,7 +36,7 @@ The system is designed as a **decision-support tool**. Final hiring decisions re
 
 ---
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Recruiters may need to manually review a large number of resumes for a single job opening.
 
@@ -56,7 +56,7 @@ TalentIQ automates the initial screening stage by converting resumes into struct
 
 ---
 
-## 💡 Solution
+##  Solution
 
 The application follows this workflow:
 
